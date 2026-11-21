@@ -37,3 +37,89 @@
 // Vehiculo 2 paga: 4
 // Vehiculo 3 paga: 2
 // Recaudacion: 15
+
+#include<iostream>
+
+class Vehiculo{
+    private:
+    double tarifaBase;
+
+    public:
+    Vehiculo(){
+        tarifaBase=0;
+    }
+
+    void setTarifaBase(double t){
+        tarifaBase=t;
+    }
+
+    double getTarifaBase(){
+        return tarifaBase;
+    }
+
+    virtual ~Vehiculo(){}
+
+    virtual double peaje(){
+        return tarifaBase;
+    }
+};
+
+class Camion: public Vehiculo{
+    private:
+    int ejes;
+
+    public:
+    Camion(double tarifa, int e){
+        setTarifaBase(tarifa);
+        ejes=e;
+    }
+
+    double peaje() override{
+        return getTarifaBase() +1.5*ejes;
+    }
+};
+
+class Bus: public Vehiculo{
+    private:
+    int pasajeros;
+
+    public:
+    Bus(double tarifa, int p){
+        setTarifaBase(tarifa);
+        pasajeros=p;
+    }
+
+    double peaje() override{
+        if(pasajeros>30){
+            return 2*getTarifaBase();
+        }
+        else{
+            return getTarifaBase();
+        }
+    }
+};
+
+double recaudacion(Vehiculo* fila[], int cantidad){
+    double suma=0;
+    for(int i=0; i<cantidad;i++){ 
+        suma=suma+fila[i]->peaje();
+    }
+    return suma;
+}
+
+int main(){
+
+    Vehiculo vehiculo;
+    vehiculo.setTarifaBase(1);
+    Camion camion(2,4);
+    Bus bus(2,45);
+    Bus bus2(2,12);
+
+    Vehiculo* lista[4]={&vehiculo, &camion, &bus, &bus2};
+
+    for(int i=0; i<4;i++){
+        std::cout<<"Vehiculo "<<i<<" paga: "<<lista[i]->peaje()<<std::endl;
+    }
+    std::cout<<"Recaudacion: "<<recaudacion(lista,4)<<std::endl;
+    return 0;
+}

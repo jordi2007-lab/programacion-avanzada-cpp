@@ -25,8 +25,14 @@ public:
     Intervalo(T a, T b) {
         // TODO: guarda el menor de a y b en inicio y el mayor en fin, en ese orden,
         // aunque quien llama los pase al reves.
-        inicio = a;
-        fin = b;
+
+        if(b<a){
+        inicio = b;
+        fin=a;}
+
+        else{
+        inicio=a;
+        fin=b;}
     }
     T getInicio() {
         return inicio;
@@ -36,15 +42,23 @@ public:
     }
     T ancho() {
         // TODO: devuelve fin - inicio.
-        return inicio;
+        return fin-inicio;
     }
     bool contiene(T valor) {
         // TODO: true si valor esta entre inicio y fin, ambos incluidos.
+        if(inicio<=valor and valor<=fin)
+        return true;
+
+        else
         return false;
     }
     bool seCruzaCon(Intervalo<T> otro) {
         // TODO: true si los dos intervalos comparten al menos un valor: inicio de
         // cada uno menor o igual que el fin del otro.
+        if (inicio<=otro.fin and otro.inicio<=fin)
+        return true;
+
+        else
         return false;
     }
 };

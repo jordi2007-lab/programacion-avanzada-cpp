@@ -31,18 +31,32 @@ public:
     }
     std::optional<int> anioDe(int codigo) {
         // TODO: si el codigo no esta, devuelve std::nullopt; si esta, su anio.
+        if (anioPorCodigo.count(codigo) == 0)
         return std::nullopt;
+
+        return anioPorCodigo[codigo];
     }
     std::optional<int> masAntiguo() {
         // TODO: devuelve el anio mas antiguo de todos los libros, o std::nullopt
         // si no hay libros.
+        if (anioPorCodigo.empty())
         return std::nullopt;
+
+        auto it = anioPorCodigo.begin();
+        int menor = it->second;
+        for (; it != anioPorCodigo.end(); it++) {
+        if (it->second < menor)
+            menor = it->second;}
+        return menor;
     }
     std::optional<int> prestar(int codigo, int hoy) {
         // TODO: si el libro no existe o ya esta prestado, devuelve std::nullopt.
         // Si no, lo marca como prestado y devuelve el dia de devolucion,
         // hoy + 7.
+        if (anioPorCodigo.count(codigo) == 0 or prestados.count(codigo) != 0)
         return std::nullopt;
+        prestados.insert(codigo);
+        return hoy + 7;
     }
 };
 

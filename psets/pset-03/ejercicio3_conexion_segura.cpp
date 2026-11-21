@@ -23,7 +23,7 @@ class Conexion {
 public:
     // TODO: la base se usa a traves de un unique_ptr<Conexion>: agrega lo que le
     // falta a este destructor para que tambien se ejecute el de la derivada.
-    ~Conexion() {
+    virtual ~Conexion() {
         std::cout << "Conexion cerrada" << std::endl;
     }
     virtual int puerto() {
@@ -40,9 +40,13 @@ private:
 public:
     ConexionSegura(int bits) {
         // TODO: reserva con new un int, guardalo en certificado y asignale bits.
-        certificado = nullptr;
+        certificado = new int;
+        *certificado=bits;
     }
     ~ConexionSegura() {
+        delete certificado;
+        certificado=nullptr;
+        std::cout<<"Certificado liberado"<<std::endl;
         // TODO: libera certificado con delete e imprime "Certificado liberado".
     }
     int puerto() override {
@@ -50,7 +54,7 @@ public:
     }
     int bitsDeCertificado() override {
         // TODO: devuelve el valor al que apunta certificado.
-        return 0;
+        return *certificado;
     }
 };
 

@@ -35,3 +35,71 @@
 // Incendio directa, prioridad: 3
 // Intrusion por puntero, aviso: 36
 // Alarma comun por puntero, aviso: 10
+
+#include<iostream>
+
+class Alarma{
+    public:
+    virtual ~Alarma(){}
+
+    virtual int segundosDeAviso(){
+        return 10;
+    }
+
+    int prioridad(){
+        return 1;
+    }
+};
+
+class AlarmaDeIncendio: public Alarma{
+    private:
+    int pisos;
+
+    public:
+    AlarmaDeIncendio(int p){
+        pisos=p;
+    }
+    
+    int segundosDeAviso() override{
+        return pisos*15;
+    }
+
+    int prioridad(){
+        return 3;
+    }
+};
+
+class AlarmaDeIntrusion: public Alarma{
+    private:
+    int sensores;
+
+    public:
+    AlarmaDeIntrusion(int s){
+        sensores=s;
+    }
+    
+    int segundosDeAviso() override{
+        return sensores*4;
+    }
+};
+
+int main(){
+
+    AlarmaDeIncendio alarmap(4);
+    AlarmaDeIntrusion alarmas(9);
+
+    Alarma* alarma=&alarmap;
+
+    std::cout<<"Incendio por puntero, aviso: "<<alarma->segundosDeAviso()<<std::endl;
+    std::cout<<"Incendio por puntero, prioridad: "<<alarma->prioridad()<<std::endl;
+    std::cout<<"Incendio directa, prioridad: "<<alarmap.prioridad()<<std::endl;
+
+    alarma=&alarmas;
+    std::cout<<"Intrusion por puntero, aviso: "<<alarma->segundosDeAviso()<<std::endl;
+
+    Alarma a1;
+    Alarma* alarma2=&a1;
+
+    std::cout<<"Alarma comun por puntero, aviso: "<<alarma2->segundosDeAviso()<<std::endl;
+    return 0;
+}

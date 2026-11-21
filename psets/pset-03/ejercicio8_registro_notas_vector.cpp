@@ -25,28 +25,57 @@ public:
     bool agregar(double nota) {
         // TODO: si nota esta entre 0 y 20 (incluidos), la agrega al final con
         // push_back y devuelve true; si no, devuelve false.
+        if(nota>=0 and nota<=20){
+        notas.push_back(nota);
+        return true;}
+
+        else
         return false;
     }
     int cantidad() {
         // TODO: devuelve el tamano del vector.
-        return 0;
+        return notas.size();
     }
     double promedio() {
         // TODO: devuelve la suma de las notas dividida para la cantidad, o 0 si no
         // hay ninguna.
+        if (notas.empty())
         return 0;
+
+        else{
+        double suma=0;
+        for (double x:notas){
+            suma+=x;
+        }
+        return suma/notas.size();}
     }
     double mejor() {
         // TODO: devuelve la nota mas alta, o 0 si no hay ninguna.
+        if(notas.empty())
         return 0;
+
+        else{
+        double mayor=notas[0];
+        for (double x: notas){
+            if (mayor<x)mayor=x;
+        }
+        return mayor;}
     }
     int cuantasDesde(double minimo) {
         // TODO: cuenta las notas mayores o iguales a minimo.
-        return 0;
+        int cont=0;
+        for(double x:notas){
+            if(x>=minimo)cont++;
+        }
+        return cont;
     }
     double ultima() {
         // TODO: devuelve la ultima nota agregada (back()), o 0 si no hay ninguna.
+        if(notas.empty())
         return 0;
+
+        else
+        return notas.back();
     }
 };
 
