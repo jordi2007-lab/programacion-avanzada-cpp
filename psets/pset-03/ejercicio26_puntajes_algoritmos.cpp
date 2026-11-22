@@ -53,9 +53,7 @@ int posicionDelPrimerPerfecto(std::vector<int> puntajes) {
 }
 
 int aprobados(std::vector<int> puntajes, int minimo) {
-    return std::count_if(puntajes.begin(), puntajes.end(),
-                         [minimo](int p) { return p >= minimo; });
-}
+    return std::count_if(puntajes.begin(), puntajes.end(),[minimo](int p) { return p >= minimo; });}
 
 int mejor(std::vector<int> puntajes) {
     if (puntajes.empty())
@@ -71,16 +69,14 @@ double promedio(std::vector<int> puntajes) {
 }
 
 int primeroBajo(std::vector<int> puntajes, int limite) {
-    auto it = std::find_if(puntajes.begin(), puntajes.end(),
-                           [limite](int p) { return p < limite; });
+    auto it = std::find_if(puntajes.begin(), puntajes.end(),[limite](int p) { return p < limite; });
     if (it == puntajes.end())
         return -1;
     return *it;
 }
 
 std::vector<int> podio(std::vector<int> puntajes) {
-    std::sort(puntajes.begin(), puntajes.end(),
-              [](int a, int b) { return a > b; });
+    std::sort(puntajes.begin(), puntajes.end(),[](int a, int b) { return a > b; });
     int n = puntajes.size() < 3 ? puntajes.size() : 3;
     return std::vector<int>(puntajes.begin(), puntajes.begin() + n);
 }
