@@ -4,7 +4,7 @@
 **Elegi:** `std::vector<std::unique_ptr<Enemigo>>` y `std::vector<std::unique_ptr<Proyectil>>`.
 Los destruidos se retiran en el paso 6 con `erase(remove_if(...), end())`, una vez por cuadro y fuera de cualquier recorrido.
 **Descarte:** `std::list` y borrar dentro del `for` con `erase(it)`.
-**Por que:** se recorre todo en cada cuadro y casi nunca se inserta en medio, asi que la memoria contigua del vector gana. Borrar dentro del `for` invalida el iterador; marcar (vidas = 0) durante las colisiones y retirar despues lo evita.
+**Por que:** se recorren todos los enemigos y proyectiles en cada cuadro y casi nunca se insertan elementos en medio del contenedor. El vector almacena los `unique_ptr` de forma contigua, aunque los objetos a los que apuntan no necesariamente lo esten. Borrar elementos durante un recorrido puede invalidar los iteradores, por eso se marcan los destruidos durante las colisiones y se retiran despues mediante `erase` y `remove_if`.
 
 ## 2. El candado de `ColaDeComandos`
 **Elegi:** un `std::mutex` con `std::lock_guard` en `agregar`, `sacar` y `tamano`. Protege el `std::deque<char>`: el hilo del teclado hace `push_back` mientras el hilo del juego hace `front` y `pop_front`.
